@@ -46,7 +46,7 @@ footer{font-size:12px;padding:17px 2px}footer a{color:#5d5872}
 <div class="row"><label for="leads">Recipients</label><span class="count push" id="count"></span></div>
 <textarea id="leads" spellcheck="false" placeholder="Paste email addresses here" maxlength="12000"></textarea>
 <small id="info" aria-live="polite"></small>
-<div class="smallline"><small>Separate emails with commas or new lines.</small><button class="link" id="saveList">Save on device</button></div><span id="saveState" role="status"></span>
+<div class="smallline"><small>Test recipients are prefilled. Edit or replace them anytime.</small><button class="link" id="saveList">Save on device</button></div><span id="saveState" role="status"></span>
 <label for="brief">What are you offering?</label><textarea id="brief" maxlength="1200" placeholder="Example: Offer a free 15-minute checkout review. Ask if Tuesday works."></textarea>
 <label for="sender">Sign off as</label><input id="sender" maxlength="70" value="Deep Das">
 <div class="actions"><button class="link" id="clear">Clear</button><button class="primary push" id="generate">Generate drafts &nbsp; →</button></div></section>
@@ -138,9 +138,12 @@ function infer(email){
  return first[0].toUpperCase()+first.slice(1)
 }
 const listKey='relay:recipients:v1'
+const defaultRecipients='dasstudiomanagement@gmail.com\ndasd17933@gmail.com'
+const defaultBrief='Send a simple Relay delivery test. Ask the recipient to confirm receipt. No offers or sales pitch.'
 let savedList=''
 try{savedList=localStorage.getItem(listKey)||''}catch{}
-$('leads').value=savedList
+$('leads').value=savedList||defaultRecipients
+$('brief').value=defaultBrief
 function listState(){
  $('saveList').textContent=savedList?'Forget saved list':'Save on device'
  $('saveState').textContent=savedList?(savedList===$('leads').value?'Saved in this browser.':'Saved list unchanged. Edits apply to this campaign.'):''
@@ -248,7 +251,7 @@ $('generate').onclick=()=>{
  items=contacts.map(c=>({...c,state:'Waiting'}));selected=0;id=crypto.randomUUID();screen(1);generate()
 }
 $('back').onclick=()=>{
- if(phase===2){$('leads').value=savedList;parse();screen(0)}
+ if(phase===2){$('leads').value=savedList||defaultRecipients;$('brief').value=defaultBrief;parse();screen(0)}
  else modal('Edit campaign details?','This will discard the current drafts.','Edit brief',()=>screen(0))
 }
 $('send').onclick=()=>{
