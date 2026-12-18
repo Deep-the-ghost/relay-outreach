@@ -6,7 +6,7 @@
 nav,main{width:min(1110px,92%);margin:auto}nav,.row,footer,.actions,.steps{display:flex;align-items:center;gap:12px}nav{height:72px}strong{font-size:25px;letter-spacing:-1.3px}nav svg{width:36px}.push{margin-left:auto}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.badge,select{background:white;border:1px solid #dddce6;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:600}button:hover{background:#f1efff}button:disabled{opacity:.55;cursor:default}.badge{border:none;border-radius:20px;background:#fff1ce;color:#80530a;font-size:12px}.live{background:#d9f7e9;color:#075c43}main{padding:36px 0}.steps,small,p,footer{color:#69677e;font-size:14px}.steps{font-weight:600;font-size:13px}.steps span{display:flex;align-items:center;gap:8px}.steps i{font-style:normal;border-radius:50%;border:1px solid #d8d7e3;width:24px;line-height:22px;text-align:center}.steps b{height:1px;width:36px;background:#dad8e4}.active{color:#5c41d8}.active i{background:#6347de;border-color:#6347de;color:white}h1{font-size:clamp(32px,4vw,46px);letter-spacing:-2px;margin:22px 0 4px;line-height:1.2}p{margin:0 0 20px}h1+p{font-size:16px;margin-bottom:26px}h2{font-size:19px;letter-spacing:-.5px;margin:0}section,aside,dialog{background:white;border:1px solid #e2e1ea;border-radius:17px;box-shadow:0 4px 10px #24154404;min-width:0;padding:26px}article{display:grid;grid-template-columns:1.16fr 1fr;gap:22px;align-items:start}aside{overflow:hidden;padding:0}label{display:block;font-weight:600;font-size:14px;margin:19px 0 7px}textarea,input{display:block;width:100%;border:1px solid #d9d7e2;border-radius:10px;padding:12px 14px;resize:vertical;line-height:1.55;background:#fdfdff}textarea{min-height:110px}#leads{font-size:14px;min-height:120px}input:focus,textarea:focus,button:focus-visible,select:focus{outline:3px solid #ded8ff;border-color:#735ce7}small{display:block;margin-top:6px;font-size:13px}.link{border:none;color:#5d45d0;padding:4px 6px;background:none;font-size:13px}.actions{margin-top:22px;flex-wrap:wrap}.primary{background:#6044d8;border:0;color:white;padding:13px 21px;font-size:15px;box-shadow:0 2px 4px #3314a51a}.primary:hover{background:#4e35c0}.grow{flex:1}.art{background:#e7e3ff;background-image:radial-gradient(#c9c1f586 1px,transparent 1px);background-size:14px 14px;display:flex;justify-content:center;padding:4px}.art svg{width:290px;height:142px}.pad{padding:24px 26px}.paper{white-space:pre-wrap;overflow-wrap:anywhere;padding-top:17px;border-top:1px solid #e8e7ef;font-size:15px;line-height:1.65}.subject{font-weight:600;font-size:17px;margin:15px 0;overflow-wrap:anywhere}.muted{font-weight:400;color:#78748b;font-size:13px}.count{color:#5841c8;font-weight:600;font-size:13px}.error{color:#a33429}footer{padding:20px 0;font-size:13px;justify-content:space-between;flex-wrap:wrap}a{color:#5842c4;text-decoration:none}a:hover{text-decoration:underline}dialog{width:min(440px,92%);padding:28px}dialog::backdrop{background:#19143366}dialog p{white-space:pre-line;margin:15px 0;overflow-wrap:anywhere}#queue button{display:flex;align-items:center;text-align:left;gap:10px;width:100%;margin:9px 0;padding:13px}#queue button span{overflow-wrap:anywhere;flex:1}#queue button.selected{background:#f1efff;border-color:#9e8dfa}#queue{max-height:440px;overflow:auto}#body{min-height:280px}#status{margin:12px 0;white-space:pre-line;overflow-wrap:anywhere}[hidden]{display:none!important}
 @media(max-width:760px){article{grid-template-columns:1fr}nav{height:63px;gap:7px}nav button,.badge{padding:7px 9px;font-size:12px}main{padding:24px 0}section,.pad{padding:18px}.steps b{width:15px}.steps{gap:7px}h1{letter-spacing:-1.4px}.art svg{height:115px}#queue{max-height:210px}.row{gap:7px;flex-wrap:wrap}.actions{gap:7px}}
 </style>
-<header><nav><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6347de"/><path d="M7 17 33 8 23 33l-5-11z" fill="white"/><path d="M18 22 33 8" stroke="#6347de" stroke-width="2"/></svg><strong>Relay</strong><span class="badge push" id="mode"></span><button id="help">Set up Gemini</button></nav></header>
+<header><nav><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6347de"/><path d="M7 17 33 8 23 33l-5-11z" fill="white"/><path d="M18 22 33 8" stroke="#6347de" stroke-width="2"/></svg><strong>Relay</strong><span hidden class="badge push" id="mode"></span></nav></header>
 <main>
 <div class="steps"><span class="active"><i>1</i>Compose</span><b></b><span><i>2</i>Review</span><b></b><span><i>3</i>Results</span></div>
 <h1 id="title">New campaign</h1><p id="intro">One offer for everyone. A separate email for each recipient.</p>
@@ -28,9 +28,9 @@ nav,main{width:min(1110px,92%);margin:auto}nav,.row,footer,.actions,.steps{displ
 <div class="row" style="margin-top:16px"><button id="prev" aria-label="Previous contact">←</button><span id="page" class="muted"></span><button id="next" aria-label="Next contact">→</button></div></div></aside></article>
 <article id="review" hidden><section><div class="row"><h2>Recipients</h2><span class="count push" id="progress"></span></div><div id="queue"></div><div id="status" role="status"></div><div class="actions"><button id="back">Edit brief</button><button class="primary grow" id="send"></button></div></section>
 <section><h2 id="editor">Edit message</h2><small id="address" style="overflow-wrap:anywhere"></small><label for="subject">Subject</label><input id="subject" maxlength="180"><label for="body">Message</label><textarea id="body" maxlength="5000"></textarea><small id="note"></small></section></article>
-<footer><span id="privacy">Only your offer goes to Gemini. Greetings are added in this tab.</span><a href="https://github.com/Deep-the-ghost/relay-outreach#readme" target="_blank" rel="noopener">Setup guide ↗</a></footer></main>
+<footer><span id="privacy">Relay sends only your offer to Gemini. Greetings are added in this tab.</span><a href="https://github.com/Deep-the-ghost/relay-outreach#readme" target="_blank" rel="noopener">Setup guide ↗</a></footer></main>
 <dialog id="modal"><h2 id="heading"></h2><p id="message"></p><div class="actions"><button id="cancel">Close</button><button class="primary push" id="ok"></button></div></dialog>
-<dialog id="setup"><h2 id="setupTitle">Set up Gemini</h2><p id="hint"></p><label id="field" for="secret">Google AI Studio API key</label><input id="secret" type="password" autocomplete="off" spellcheck="false"><small id="feedback" role="status"></small><div class="actions"><button id="closeSetup">Cancel</button><button id="connect" class="primary push">Verify key</button></div></dialog>
+<dialog id="setup"><h2>Connect Gmail</h2><p>Enter your Google OAuth web client ID, then choose the Gmail account to send from.</p><label for="secret">OAuth client ID</label><input id="secret" autocomplete="off" spellcheck="false"><small id="feedback" role="status"></small><div class="actions"><button id="closeSetup">Cancel</button><button id="connect" class="primary push">Authorize Gmail</button></div></dialog>
 <script>
 function valid_(email){
   return email.length<=254 && email.split('@')[0].length<=64 && !email.includes('..') && /^[a-z0-9_+%-]+(?:\.[a-z0-9_+%-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(email)
@@ -44,48 +44,37 @@ function modal(title,text,action,fn){
 }
 $('cancel').onclick=()=>$('modal').close()
 
-let geminiKey='',token='',expires=0,clientId='',gmailStep=false,verified=false
+let token='',expires=0,clientId=''
 const gmailReady=()=>live||!!token&&Date.now()<expires
 function controls(){
- $('mode').hidden=!live&&!verified
- $('mode').textContent=live?'Private workspace':gmailReady()?'Gmail connected':'Gemini ready'
+ $('mode').hidden=!gmailReady()
+ $('mode').textContent=live?'Private workspace':'Gmail connected'
  $('mode').classList.add('live')
- $('help').hidden=live||busy
- $('help').textContent=phase===1&&verified&&items.every(x=>x.state==="Ready")&&!gmailReady()?'Connect Gmail':verified?'Change key':'Set up Gemini'
 }
-function setup(gmail=false){
- gmailStep=gmail
- $('setupTitle').textContent=gmail?'Connect Gmail':'Set up Gemini'
- $('hint').textContent=gmail?'Enter your Google OAuth web client ID, then choose the Gmail account to send from. See the setup guide for the authorized origin.':'Use a restricted key from Google AI Studio. Relay keeps it in tab memory until reload and sends it directly to Google. Verification generates one short message.'
- $('field').textContent=gmail?'OAuth client ID':'Google AI Studio API key'
- $('secret').type=gmail?'text':'password';$('secret').value=gmail?clientId:''
- $('feedback').textContent='';$('connect').textContent=gmail?'Authorize Gmail':'Verify key'
+function setup(){
+ $('secret').value=clientId
+ $('feedback').textContent=''
  $('setup').showModal()
- if(gmail&&!document.getElementById('gis')){
+ if(!document.getElementById('gis')){
   const script=document.createElement('script');script.id='gis';script.src='https://accounts.google.com/gsi/client'
   script.onerror=()=>{script.remove();$('feedback').textContent='Google sign-in could not load. Reopen this dialog to retry.'}
   document.head.append(script)
  }
 }
-$('help').onclick=()=>setup(phase===1&&verified&&items.every(x=>x.state==='Ready')&&!gmailReady())
+
 $('closeSetup').onclick=()=>$('setup').close()
 $('setup').onclose=()=>{$('secret').value=''}
-async function writeOffer(key,offer){
- const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent',{
-  method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},signal:AbortSignal.timeout(45000),
-  body:JSON.stringify({systemInstruction:{parts:[{text:'Write a concise plain text outreach email based only on this offer. Preserve its terms. No invented facts or placeholders. Return a short subject and body under 95 words. Omit greeting, sign-off, name and signature because the app adds them. Include one clear question and an easy way to decline.'}]},contents:[{parts:[{text:offer}]}],generationConfig:{responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{subject:{type:'STRING'},body:{type:'STRING'}},required:['subject','body']}}})
- })
- if(!response.ok)throw Error(response.status===429?'Gemini quota reached. Wait before retrying.':'Gemini returned '+response.status+'. Check key restrictions and model access.')
- try{
-  const m=JSON.parse((await response.json()).candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text).join(''))
-  if(!m.subject.trim()||!m.body.trim()||m.subject.length>180||m.body.length>4700)throw Error()
-  return {subject:m.subject.replace(/[\r\n]/g,' ').trim(),body:m.body.trim()}
- }catch{throw Error('Incomplete Gemini response. Please retry.')}
+async function writeOffer(offer){
+ const r=await fetch('https://relay-drafts-deep-das.honeyghat128.chatgpt.site/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({offer}),signal:AbortSignal.timeout(45000),credentials:'omit'})
+ if(!r.ok)throw Error(r.status===429?'Draft limit reached. Try again later.':'Drafting is temporarily unavailable. Please try again later.')
+ const draft=await r.json()
+ if(!draft.subject||!draft.body)throw Error('Incomplete draft. Retry.')
+ return draft
 }
 $('connect').onclick=async()=>{
  const value=$('secret').value.trim()
  if(!value)return $('feedback').textContent='Enter a value first.'
- if(gmailStep){
+ {
   if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(value))return $('feedback').textContent='Enter the web client ID, not a client secret.'
   if(!window.google?.accounts?.oauth2)return $('feedback').textContent='Waiting for Google sign-in. Try again shortly.'
   clientId=value
@@ -96,14 +85,6 @@ $('connect').onclick=async()=>{
   }}).requestAccessToken({prompt:'select_account'})
   return
  }
- $('connect').disabled=true;$('feedback').textContent='Testing Gemini…'
- try{
-  const result=await writeOffer(value,'Offer a free 15-minute checkout review.')
-  if(!$('setup').open||gmailStep)return
-  geminiKey=value;verified=true;$('setup').close();controls()
-  modal('Gemini connected','Google generated this test subject:\n\n'+result.subject+'\n\nYou can now generate campaign drafts.')
- }catch(e){$('feedback').textContent=e.message}
- finally{$('connect').disabled=false}
 }
 function infer(email){
  const local=email.split('@')[0].split('+')[0]
@@ -174,7 +155,7 @@ async function generate(){
  $('status').textContent='Writing your offer with Gemini…'
  try{
   const offer=$('brief').value.trim()
-  const m=live?await api('draft',offer):await writeOffer(geminiKey,offer)
+  const m=live?await api('draft',offer):await writeOffer(offer)
   for(const x of items)Object.assign(x,{subject:m.subject,body:'Hi '+x.name+',\n\n'+m.body+'\n\nBest,\n'+$('sender').value.trim(),state:'Ready',error:''})
   $('status').textContent=''
  }catch(e){$('status').textContent=e.message}
@@ -195,7 +176,7 @@ async function deliver(x){
 $('generate').onclick=()=>{
  parse()
  if(invalid||!contacts.length||!$('brief').value.trim()||!$('sender').value.trim())return modal('Check campaign details','Add valid recipients, an offer and your name. Resolve any address errors first.')
- if(!live&&!verified)return setup()
+
  items=contacts.map(c=>({...c,state:'Waiting'}));selected=0;id=crypto.randomUUID();screen(1);generate()
 }
 $('back').onclick=()=>{
@@ -206,7 +187,7 @@ $('send').onclick=()=>{
  if(items.some(x=>x.state!=='Ready'))return generate()
  const bad=items.findIndex(x=>!x.subject.trim()||!x.body.trim()||x.subject.length>180||x.body.length>5000)
  if(bad!==-1){selected=bad;render();return modal('Check draft','Enter a subject up to 180 characters and a message up to 5,000 characters.')}
- if(!gmailReady())return setup(true)
+ if(!gmailReady())return setup()
  if(items.some(x=>/@(.*\.)?example\.(org|net|com)$/i.test(x.email)))return modal('Reserved address','Replace example addresses before sending.')
  modal('Send from Gmail?','Send one real email to each of these recipients?\n\n'+items.map(x=>x.email).join('\n'),'Send '+items.length+' now',async()=>{
   busy=true;render()
