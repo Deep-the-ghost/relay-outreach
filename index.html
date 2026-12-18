@@ -1,35 +1,65 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relay · Outreach</title>
-<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%236347de%22%2F%3E%3Cpath%20d%3D%22M7%2017%2033%208%2023%2033l-5-11z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M18%2022%2033%208%22%20stroke%3D%22%236347de%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/png" sizes="80x80" href="./favicon.png?v=2">
+<link rel="apple-touch-icon" href="./favicon.png?v=2">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7fa;color:#201d32;font:15px/1.5 "Segoe UI",Arial,sans-serif}header{background:white;border-bottom:1px solid #e4e3eb}
 nav,main{width:min(1110px,92%);margin:auto}nav,.row,footer,.actions,.steps{display:flex;align-items:center;gap:12px}nav{height:72px}strong{font-size:25px;letter-spacing:-1.3px}nav svg{width:36px;height:36px;flex:none}.push{margin-left:auto}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.badge,select{background:white;border:1px solid #dddce6;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:600}button:hover{background:#f1efff}button:disabled{opacity:.55;cursor:default}.badge{border:none;border-radius:20px;background:#fff1ce;color:#80530a;font-size:12px}.live{background:#d9f7e9;color:#075c43}main{padding:36px 0}.steps,small,p,footer{color:#69677e;font-size:14px}.steps{font-weight:600;font-size:13px}.steps span{display:flex;align-items:center;gap:8px}.steps i{font-style:normal;border-radius:50%;border:1px solid #d8d7e3;width:24px;line-height:22px;text-align:center}.steps b{height:1px;width:36px;background:#dad8e4}.active{color:#5c41d8}.active i{background:#6347de;border-color:#6347de;color:white}h1{font-size:clamp(32px,4vw,46px);letter-spacing:-2px;margin:22px 0 4px;line-height:1.2}p{margin:0 0 20px}h1+p{font-size:16px;margin-bottom:26px}h2{font-size:19px;letter-spacing:-.5px;margin:0}section,aside,dialog{background:white;border:1px solid #e2e1ea;border-radius:17px;box-shadow:0 4px 10px #24154404;min-width:0;padding:26px}article{display:grid;grid-template-columns:1.16fr 1fr;gap:22px;align-items:start}aside{overflow:hidden;padding:0}label{display:block;font-weight:600;font-size:14px;margin:19px 0 7px}textarea,input{display:block;width:100%;border:1px solid #d9d7e2;border-radius:10px;padding:12px 14px;resize:vertical;line-height:1.55;background:#fdfdff}textarea{min-height:110px}#leads{font-size:14px;min-height:120px}input:focus,textarea:focus,button:focus-visible,select:focus{outline:3px solid #ded8ff;border-color:#735ce7}small{display:block;margin-top:6px;font-size:13px}.link{border:none;color:#5d45d0;padding:4px 6px;background:none;font-size:13px}.actions{margin-top:22px;flex-wrap:wrap}.primary{background:#6044d8;border:0;color:white;padding:13px 21px;font-size:15px;box-shadow:0 2px 4px #3314a51a}.primary:hover{background:#4e35c0}.grow{flex:1}.art{background:#e7e3ff;background-image:radial-gradient(#c9c1f586 1px,transparent 1px);background-size:14px 14px;display:flex;justify-content:center;padding:4px}.art svg{width:290px;height:142px}.pad{padding:24px 26px}.paper{white-space:pre-wrap;overflow-wrap:anywhere;padding-top:17px;border-top:1px solid #e8e7ef;font-size:15px;line-height:1.65}.subject{font-weight:600;font-size:17px;margin:15px 0;overflow-wrap:anywhere}.muted{font-weight:400;color:#78748b;font-size:13px}.count{color:#5841c8;font-weight:600;font-size:13px}.error{color:#a33429}footer{padding:20px 0;font-size:13px;justify-content:space-between;flex-wrap:wrap}a{color:#5842c4;text-decoration:none}a:hover{text-decoration:underline}dialog{width:min(440px,92%);padding:28px}dialog::backdrop{background:#19143366}dialog p{white-space:pre-line;margin:15px 0;overflow-wrap:anywhere}#queue button{display:flex;align-items:center;text-align:left;gap:10px;width:100%;margin:9px 0;padding:13px}#queue button span{overflow-wrap:anywhere;flex:1}#queue button.selected{background:#f1efff;border-color:#9e8dfa}#queue{max-height:440px;overflow:auto}#body{min-height:280px}#status{margin:12px 0;white-space:pre-line;overflow-wrap:anywhere}[hidden]{display:none!important}
 @media(max-width:760px){article{grid-template-columns:1fr}nav{height:63px;gap:7px}nav button,.badge{padding:7px 9px;font-size:12px}main{padding:24px 0}section,.pad{padding:18px}.steps b{width:15px}.steps{gap:7px}h1{letter-spacing:-1.4px}.art svg{height:115px}#queue{max-height:210px}.row{gap:7px;flex-wrap:wrap}.actions{gap:7px}}
+body{background:#f6f7fb;color:#201f32;font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+nav,main{width:min(1104px,92%)}nav{height:66px}nav strong{letter-spacing:-1px;font-size:24px}
+main{padding:30px 0 0}header{border-color:#e6e6ef}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{font-size:34px;margin:0 0 6px;letter-spacing:-1.45px}h1+p{margin:0;font-size:15px}
+.steps{gap:10px;flex:none}.steps i{background:white}.steps .active i{background:#6044d8}.steps b{width:28px}
+article{gap:24px;grid-template-columns:1.07fr 1fr}section,aside{padding:24px 26px;box-shadow:0 3px 9px #26204005,0 1px 2px #26204004;border-color:#e1e2eb;border-radius:16px}
+#review{grid-template-columns:.85fr 1.15fr}
+h2{font-size:18px;letter-spacing:-.4px}
+label{margin:16px 0 7px}#leads{min-height:86px;height:90px}#brief{min-height:100px;height:108px}
+input,textarea{font-size:15px;line-height:1.52;background:#fff;padding:11px 13px}input::placeholder,textarea::placeholder{color:#777b90}
+#count,#progress{background:#f0edff;border-radius:6px;padding:2px 9px;font-size:12px}
+#info:empty,#status:empty{display:none}#info{overflow-wrap:anywhere}
+#connect{display:flex;align-items:center;gap:9px;padding:8px 14px}
+#connect:before{content:"";height:16px;width:20px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath stroke='%234285f4' stroke-width='5' d='M3 4v14'/%3E%3Cpath stroke='%2334a853' stroke-width='5' d='M21 4v14'/%3E%3Cpath fill='none' stroke='%23ea4335' stroke-width='5' stroke-linecap='round' d='M3 3l9 7 9-7'/%3E%3C/svg%3E")}
+.actions{margin-top:20px}.primary{padding:12px 20px;border-radius:10px;background:#6043da;box-shadow:inset 0 1px #ffffff30,0 2px 4px #3d28882a}
+#clear{color:#65657b}#saveList{margin-left:auto;font-size:12px}.smallline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.smallline small{margin:0;font-size:12px}
+#saveState{font-size:12px;color:#346653}
+#compose aside{padding:0;background:#eceafa;border:1px solid #dedbf3;position:relative}
+.art{background:transparent;padding:0;justify-content:flex-end;height:103px;align-items:center;overflow:hidden}
+.art svg{height:105px;width:202px;margin-right:6px}
+.art h2{margin-right:auto;padding-left:24px;font-size:19px}.art h2 small{font-weight:400;letter-spacing:0;font-size:13px;margin-top:3px}
+.pad{margin:0 17px;padding:22px 22px 24px;background:white;border-radius:12px;box-shadow:0 2px 7px #4b387b10;min-height:315px;position:relative;overflow:hidden}
+.pad:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(115deg,#8371db 0 14px,white 14px 23px,#f6b96e 23px 37px,white 37px 46px)}
+#to{margin:0;color:#615e79;font-size:14px;padding-bottom:15px;border-bottom:1px solid #efedf5}
+.subject{font-size:16px;font-weight:600;margin:18px 0 9px}.paper{padding:0;border:0;line-height:1.6;color:#45435c}.pager{padding:14px 19px;justify-content:end;gap:10px}.pager button{padding:4px 10px;font-size:17px;line-height:22px}
+.pager small{margin:0 auto 0 0;font-size:12px}#page{font-variant-numeric:tabular-nums}#queue button small{margin:0;color:#3f6d63}#queue button{font-weight:500}#queue button.selected{color:#4c33b7}
+footer{font-size:12px;padding:17px 2px}footer a{color:#5d5872}
+@media(max-width:850px){.topline{align-items:start;flex-direction:column-reverse}.steps{gap:7px}.art svg{width:140px}.art h2{padding-left:18px}.art h2 small{font-size:12px}}
+@media(max-width:760px){article,#review{grid-template-columns:1fr;gap:16px}nav{height:62px}main{padding-top:22px}.topline{margin-bottom:18px}h1{font-size:30px}h1+p{font-size:14px}section{padding:18px}#connect{padding:8px 10px;font-size:12px}#connect:not(.push):before{display:none}.art{height:88px}.art svg{height:86px}.pad{min-height:245px;margin:0 12px;padding:19px 17px}.pager{padding:12px}.pager small{max-width:49%}.steps b{width:20px}.smallline{gap:3px}.art h2{font-size:17px}.badge{white-space:nowrap}.primary{font-size:14px}#leads{font-size:15px}}
 </style>
 <header><nav><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6347de"/><path d="M7 17 33 8 23 33l-5-11z" fill="white"/><path d="M18 22 33 8" stroke="#6347de" stroke-width="2"/></svg><strong>Relay</strong><span hidden class="badge push" id="mode"></span><button class="push" id="connect">Connect Gmail</button></nav></header>
 <main>
-<div class="steps"><span class="active"><i>1</i>Compose</span><b></b><span><i>2</i>Review</span><b></b><span><i>3</i>Results</span></div>
-<h1 id="title">New campaign</h1><p id="intro">One offer for everyone. A separate email for each recipient.</p>
+<div class="topline"><div><h1 id="title">New campaign</h1><p id="intro">Write your offer once. Review each email before sending.</p></div><div class="steps"><span class="active"><i>1</i>Compose</span><b></b><span><i>2</i>Review</span><b></b><span><i>3</i>Results</span></div></div>
 <article id="compose">
 <section><div class="row"><h2>Campaign details</h2></div>
 <div class="row"><label for="leads">Recipients</label><span class="count push" id="count"></span></div>
 <textarea id="leads" spellcheck="false" placeholder="Paste email addresses here" maxlength="12000"></textarea>
 <small id="info" aria-live="polite"></small>
-<small>Paste email addresses only, separated by commas or new lines.</small>
-<label for="brief">What are you offering?</label><textarea id="brief" maxlength="1200" placeholder="Describe your offer and what you want the reader to do."></textarea>
+<div class="smallline"><small>Separate emails with commas or new lines.</small><button class="link" id="saveList">Save on device</button></div><span id="saveState" role="status"></span>
+<label for="brief">What are you offering?</label><textarea id="brief" maxlength="1200" placeholder="Example: Offer a free 15-minute checkout review. Ask if Tuesday works."></textarea>
 <label for="sender">Sign off as</label><input id="sender" maxlength="70" value="Deep Das">
 <div class="actions"><button class="link" id="clear">Clear</button><button class="primary push" id="generate">Generate drafts &nbsp; →</button></div></section>
-<aside><div class="art"><svg viewBox="0 0 300 150" aria-hidden="true">
+<aside><div class="art"><h2>Email preview<small>Greeting and sign-off</small></h2><svg viewBox="0 0 300 150" aria-hidden="true">
 <g fill="none" stroke="#806bc4" stroke-width="1.5" stroke-dasharray="5 5"><path d="M0 95Q44 45 63 69T37 87Q30 58 123 68M195 94Q258 125 298 57"/></g>
 <g transform="rotate(-9 150 80)" stroke="#302459" stroke-width="2.2" stroke-linejoin="round"><path d="M83 55 149 12 217 55V129H83Z" fill="#8d74ed"/><rect x="94" y="28" width="112" height="87" rx="5" fill="#fffef9"/><path d="M108 47H145M108 57H181M108 67H170" stroke-width="3.5" stroke-linecap="round"/><path d="M83 55 150 96 217 55V132H83Z" fill="#b6a7ff"/><path d="M83 132 143 88Q150 83 157 88L217 132Z" fill="#9982f6"/><circle cx="150" cy="93" r="13" fill="#ffbf58"/><path d="m144 93 4 4 8-9" fill="none"/></g>
 <path d="M59 28q0 15-14 16 14 1 14 16 2-15 15-16-14-1-15-16M241 78q0 11-10 12 10 1 10 12 1-11 11-12-10-1-11-12" fill="#ffbf58" stroke="#302459" stroke-width="2"/><path d="m224 27 9-13m-1 21 17-5M63 105l-10 9" stroke="#302459" stroke-width="3" stroke-linecap="round"/></svg></div>
-<div class="pad"><div class="row"><h2>Greeting preview</h2><span class="muted push">Before drafting</span></div>
+<div class="pad">
 <small id="to" style="overflow-wrap:anywhere"></small><div id="sub" class="subject"></div><div class="paper" id="preview"></div>
-<div class="row" style="margin-top:16px"><button id="prev" aria-label="Previous contact">←</button><span id="page" class="muted"></span><button id="next" aria-label="Next contact">→</button></div></div></aside></article>
+</div><div class="row pager"><small>Check each greeting before sending.</small><button id="prev" aria-label="Previous contact">←</button><span id="page" class="muted"></span><button id="next" aria-label="Next contact">→</button></div></aside></article>
 <article id="review" hidden><section><div class="row"><h2>Recipients</h2><span class="count push" id="progress"></span></div><div id="queue"></div><div id="status" role="status"></div><div class="actions"><button id="back">Edit brief</button><button class="primary grow" id="send"></button></div></section>
 <section><h2 id="editor">Edit message</h2><small id="address" style="overflow-wrap:anywhere"></small><label for="subject">Subject</label><input id="subject" maxlength="180"><label for="body">Message</label><textarea id="body" maxlength="5000"></textarea><small id="note"></small></section></article>
-<footer><span id="privacy">Relay sends only your offer to Gemini. Greetings are added in this tab.</span><a href="https://github.com/Deep-the-ghost/relay-outreach#readme" target="_blank" rel="noopener">Setup guide ↗</a></footer></main>
+<footer><span id="privacy">Your recipient list stays out of Gemini.</span><a href="https://github.com/Deep-the-ghost/relay-outreach#readme" target="_blank" rel="noopener">How Relay works ↗</a></footer></main>
 <dialog id="modal"><h2 id="heading"></h2><p id="message"></p><div class="actions"><button id="cancel">Close</button><button class="primary push" id="ok"></button></div></dialog>
 
 <script>
@@ -70,7 +100,7 @@ function loadGoogle(){
 }
 loadGoogle()
 async function writeOffer(offer){
- const r=await fetch('https://relay-drafts-deep-das.honeyghat128.chatgpt.site/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({offer}),signal:AbortSignal.timeout(45000),credentials:'omit'})
+ const r=await fetch('https://relay-drafts-deep-das.honeyghat128.chatgpt.site/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({offer:offer.length<=980?'Use a specific 3–7 word subject. Open with a concrete benefit. Use short paragraphs, one natural next step, and no generic introduction. For a test, just request confirmation. Brief: '+offer:offer}),signal:AbortSignal.timeout(45000),credentials:'omit'})
  if(!r.ok)throw Error(r.status===429?'Draft limit reached. Try again later.':'Drafting is temporarily unavailable. Please try again later.')
  const draft=await r.json()
  if(!draft.subject||!draft.body)throw Error('Incomplete draft. Retry.')
@@ -100,13 +130,34 @@ $('connect').onclick=()=>{
  clearTimeout(expiryTimer);token='';expires=0;refreshAuth()
 }
 function infer(email){
- const local=email.split('@')[0].split('+')[0]
- const word=local.split(/[._-]/)[0].replace(/\d+$/,'').toLowerCase()
- if(/management$/.test(word)||!/^[a-z]{3,16}$/.test(word)||/^(info|support|admin|sales|contact|hello|team|office|help|mail|jobs|careers|marketing|hr|business|billing|press|service|shop|orders|founder|ceo|outreach|no|noreply|enquiries|inquiries|accounts|management|test|user|customer|partners|recruitment|media|booking|growth)/.test(word))return 'there'
- return word[0].toUpperCase()+word.slice(1)
+ const local=email.split('@')[0].split('+')[0].toLowerCase()
+ const first=local.split(/[._-]/)[0]
+ if(!/^[a-z]{3,12}$/.test(first)||!/[aeiouy]/.test(first))return 'there'
+ if(/^(hi|info|support|admin|sales|contact|hello|team|office|help|mail|jobs|careers|marketing|hr|business|billing|press|service|shop|orders|founder|ceo|outreach|no|noreply|enquiries|inquiries|accounts|management|test|user|customer|partners|recruitment|media|booking|growth|general|operations|finance|reception|studio|manager|postmaster|webmaster|feedback|staff|company|hello|teamwork|helloall)$/.test(first))return 'there'
+ if(/(studio|management|services|support|agency|group|solutions|team|office|store|media|sales|corp|official|company|mail|tech|shop|desk|contact)$/.test(first)||/^no.?reply/.test(local))return 'there'
+ return first[0].toUpperCase()+first.slice(1)
+}
+const listKey='relay:recipients:v1'
+let savedList=''
+try{savedList=localStorage.getItem(listKey)||''}catch{}
+$('leads').value=savedList
+function listState(){
+ $('saveList').textContent=savedList?'Forget saved list':'Save on device'
+ $('saveState').textContent=savedList?(savedList===$('leads').value?'Saved in this browser.':'Saved list unchanged. Edits apply to this campaign.'):''
+}
+$('saveList').onclick=()=>{
+ try{
+  if(savedList){localStorage.removeItem(listKey);savedList='';listState();return}
+  parse()
+  if(invalid||!contacts.length)return modal('Check recipients','Enter 1 to 20 valid addresses before saving.')
+  const addresses=contacts.map(x=>x.email).join('\n')
+  localStorage.setItem(listKey,addresses)
+  savedList=addresses;$('leads').value=addresses;parse()
+ }catch{modal('Storage unavailable','Your browser blocked local storage. You can still send this campaign.')}
 }
 $('clear').onclick=()=>{$('leads').value=$('brief').value='';parse()}
 function parse(){
+ listState()
  const seen=new Set(),bad=[];contacts=[];index=0;let dup=0
  for(const line of $('leads').value.trim().split(/\r?\n/)){
   for(const entry of line.split(/[\s,;]+/)){
@@ -120,14 +171,14 @@ function parse(){
  invalid=!!bad.length||contacts.length>20
  $('count').textContent=contacts.length+' of 20'
  $('info').className=invalid?'error':'count'
- $('info').textContent=[dup?dup+' duplicate(s) removed':'',bad.length?'Fix invalid addresses: '+bad.slice(0,2).join(', '):'',contacts.length>20?'Use up to 20 contacts.':''].filter(Boolean).join(' · ')
+ $('info').textContent=[dup?dup+(dup===1?' duplicate removed':' duplicates removed'):'',bad.length?'Fix invalid addresses: '+bad.slice(0,2).join(', '):'',contacts.length>20?'Use up to 20 contacts.':''].filter(Boolean).join(' · ')
  preview()
 }
 function preview(){
  let c=contacts[index]
- $('to').textContent=c?'To   '+c.email:'Add a recipient to see a preview.'
+ $('to').textContent=c?'To   ·   '+c.email:'To     —'
  $('sub').textContent=c?'Hi '+c.name+',':''
- $('preview').textContent=c?($('brief').value.trim()||'Your shared offer will appear here.')+'\n\nBest,\n'+$('sender').value.trim():'Relay estimates first names from the address. Check each greeting before sending. For shared inboxes, it uses “Hi there”.'
+ $('preview').textContent=c?($('brief').value.trim()||'Add your offer to preview it here. Gemini will turn it into a short email with a clear next step.')+'\n\nBest regards,\n'+$('sender').value.trim():'Add an email address to preview the greeting. Relay uses “Hi there” when a first name is unclear.'
  $('page').textContent=(c?index+1:0)+' / '+contacts.length
  $('prev').disabled=index===0;$('next').disabled=index>=contacts.length-1
 }
@@ -138,7 +189,7 @@ function screen(n){
  document.querySelectorAll('.steps span').forEach((el,i)=>el.classList.toggle('active',i===n))
  controls()
  $('title').textContent=['New campaign','Review drafts','Send results'][n]
- $('intro').textContent=['One offer for everyone. A separate email for each recipient.','Check the estimated names and the offer before sending.','Submitted means Google accepted the request. Check Sent for uncertain results.'][n]
+ $('intro').textContent=['Write your offer once. Review each email before sending.','Check the estimated names and the offer before sending.','Submitted means Google accepted the request. Check Sent for uncertain results.'][n]
  window.scrollTo(0,0)
 }
 function render(){
@@ -163,13 +214,17 @@ function render(){
  controls()
  $('send').textContent=busy?'Working…':ready<items.length?'Retry drafting':gmailReady()?'Send via Gmail':'Connect Gmail'
 }
+function cleanBody(body){
+ const copy=body.trim().replace(/^(?:Hi|Hey|Hello|Dear)(?:\s+[\w\[\]{} -]{1,32})?[,!]\s*/i,'').replace(/\n\s*(?:Best(?: regards)?|Regards|Sincerely|Thanks|Cheers),?\s*(?:\n[^\n]{0,65})?$/i,'').trim()
+ return copy||body.trim()
+}
 async function generate(){
  busy=true;render()
  $('status').textContent='Writing your offer with Gemini…'
  try{
   const offer=$('brief').value.trim()
   const m=live?await api('draft',offer):await writeOffer(offer)
-  for(const x of items)Object.assign(x,{subject:m.subject,body:'Hi '+x.name+',\n\n'+m.body+'\n\nBest,\n'+$('sender').value.trim(),state:'Ready',error:''})
+  for(const x of items)Object.assign(x,{subject:m.subject,body:'Hi '+x.name+',\n\n'+cleanBody(m.body)+'\n\nBest regards,\n'+$('sender').value.trim(),state:'Ready',error:''})
   $('status').textContent=''
  }catch(e){$('status').textContent=e.message}
  busy=false;render()
@@ -193,7 +248,7 @@ $('generate').onclick=()=>{
  items=contacts.map(c=>({...c,state:'Waiting'}));selected=0;id=crypto.randomUUID();screen(1);generate()
 }
 $('back').onclick=()=>{
- if(phase===2){$('leads').value='';parse();screen(0)}
+ if(phase===2){$('leads').value=savedList;parse();screen(0)}
  else modal('Edit campaign details?','This will discard the current drafts.','Edit brief',()=>screen(0))
 }
 $('send').onclick=()=>{
