@@ -14,7 +14,7 @@ Paste up to 20 addresses separated by newlines, commas or spaces. Write one offe
 
 In [Google Cloud](https://console.cloud.google.com/), enable Gmail API. Configure Google Auth Platform branding, audience and your test user if in testing. Add the gmail.send scope in Data Access. Create a Web application OAuth client with authorized JavaScript origin `https://deep-the-ghost.github.io` (no path). Use a dedicated trusted origin for production. No client secret belongs in Relay.
 
-On Review choose **Connect Gmail**, enter the client ID ending in .apps.googleusercontent.com, and authorize the intended account. Review the recipient list and confirm. Test with your own address first. Use permitted contacts and honor opt-outs. Each send uses a separate Gmail API request. A failure stops the queue. Check Sent before resending. Keep the tab open. Reloading clears drafts, Gmail authorization from the tab and campaign state. No background jobs or tracking.
+Choose **Connect Gmail** in the header or on Review and authorize the intended account. The shared web client ID is already configured. Disconnect clears the token in this tab. To revoke consent, remove Relay from your Google account connections. Review the recipient list and confirm. Test with your own address first. Use permitted contacts and honor opt-outs. Each send uses a separate Gmail API request. A failure stops the queue. Check Sent before resending. Keep the tab open. Reloading clears drafts, Gmail authorization from the tab and campaign state. No background jobs or tracking.
 
 ## Optional private Apps Script deployment
 
